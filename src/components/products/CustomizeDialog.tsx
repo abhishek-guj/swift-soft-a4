@@ -18,7 +18,6 @@ const CustomizeDialog = () => {
   const {
     register,
     handleSubmit,
-    reset,
     formState: { errors },
   } = useForm({
     mode: "onBlur",

@@ -35,6 +35,7 @@ const ProductDetail = () => {
       </div>
     );
   }
+  console.log(data)
   return (
     <>
       <div className="text-4xl font-bold mb-40">Product Details</div>
