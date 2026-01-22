@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@tailwind base;
+@tailwind components;
+
+body {
+  @apply bg-white text-gray-700 font-mono font-semibold;
+}
+
+@tailwind utilities;
