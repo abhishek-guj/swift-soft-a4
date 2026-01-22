@@ -12,6 +12,7 @@ import queryClient from "./api/queryClient.ts";
 
 import { ToastContainer } from "react-toastify";
 import ProductDetailsPage from "./pages/ProductDetailsPage.tsx";
+import CustomizeDialog from "./components/products/CustomizeDialog.tsx";
 
 const router = createBrowserRouter([
   {
@@ -22,8 +23,16 @@ const router = createBrowserRouter([
         path: "shop",
         children: [
           { path: "products", element: <ProductsPage /> },
-          { path: "products/:productId", element: <ProductDetailsPage /> },
-          { path: "products/:productId/customize", element: <App /> },
+          {
+            path: "products/:productId",
+            element: <ProductDetailsPage />,
+            children: [
+              {
+                path: "customize",
+                element: <CustomizeDialog />,
+              },
+            ],
+          },
           { path: "cart", element: <App /> },
         ],
       },
