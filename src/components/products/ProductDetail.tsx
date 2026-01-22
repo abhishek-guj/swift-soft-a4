@@ -4,10 +4,10 @@ import { useProduct } from "../../queries/ProductQueries";
 
 const ProductDetail = () => {
   const { productId } = useParams();
-  const { data: rawData, isLoading, error } = useProduct(productId);
+  const { data, isLoading, error } = useProduct(productId);
 
-  const data = { ...rawData, colors: ["red", "green", "blue"] };
   // nothing to customize from api so therefore.
+  // const data = { ...rawData, colors: ["red", "green", "blue"] };
 
   // nothing to customize from api so therefore.
 
@@ -65,7 +65,7 @@ const ProductDetail = () => {
               </div>
               <button className={`${plusMinuceButton}`}> +</button>
             </div> */}
-          <div className="flex w-full justify-center items-center gap-4">
+          {/* <div className="flex w-full justify-center items-center gap-4">
             <span>Colors: </span>
             {data.colors.map((c,idx) => {
               return (
@@ -75,7 +75,7 @@ const ProductDetail = () => {
                 ></div>
               );
             })}
-          </div>
+          </div> */}
           <div className="mt-7 flex flex-col items-center gap-2">
             <button className="flex h-12 w-1/3 items-center justify-center bg-violet-900 text-white duration-100 hover:bg-blue-800 px-4 w-fit">
               <FaShoppingBag className="mx-2" />
