@@ -3,12 +3,7 @@ import reactLogo from "./assets/react.svg";
 import viteLogo from "/vite.svg";
 import "./App.css";
 import Layout from "./layout";
-import Sidebar from "./components/Sidebar";
-import Dashboard from "./components/Dashboard";
-import Catalog from "./components/Catalog";
 import { DummyData, type IFormInput } from "./components/data";
-import useFetch from "./hooks/useFetch";
-import useProduct from "./hooks/useProduct";
 
 // import {Layout} from "./"
 

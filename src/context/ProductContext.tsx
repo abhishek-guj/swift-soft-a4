@@ -9,7 +9,7 @@ import {
   type IProduct,
   type ProductContextType,
 } from "../types/products";
-import useFetch from "../hooks/useFetch";
+// import useFetch from "../hooks/useFetch";
 
 export const ProductContext = React.createContext<ProductContextType>({
   products: [],

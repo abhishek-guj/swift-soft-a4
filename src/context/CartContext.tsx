@@ -5,7 +5,7 @@ import React, {
   type ReactNode,
 } from "react";
 // import type { ProductContextType } from "../types/products";
-import useFetch from "../hooks/useFetch";
+// import useFetch from "../hooks/useFetch";
 
 export const CartContext = React.createContext(null);
 

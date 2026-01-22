@@ -1,16 +1,9 @@
-import React, { useContext } from "react";
-import { IoIosNotifications } from "react-icons/io";
-import { RiAccountCircleFill } from "react-icons/ri";
-import useTheme from "../hooks/useTheme";
-import { FaSun } from "react-icons/fa";
-import { FaMoon } from "react-icons/fa";
-import CartButton from "./CartButton";
 import { NavLink } from "react-router-dom";
 
 const navs = [
-  { to: "products", name: "Products" },
-  { to: "cart", name: "Cart" },
-  { to: "about", name: "About" },
+  { to: "shop/products", name: "Products" },
+  { to: "shop/cart", name: "Cart" },
+  { to: "/about", name: "About" },
 ];
 
 const Navbar = () => {
@@ -23,8 +16,15 @@ const Navbar = () => {
         {/* <CartButton /> */}
         {navs.map((nav, idx) => {
           return (
-            <NavLink key={idx} to={nav.to} className="px-2 text-white ">
-              {nav.name}
+            <NavLink
+              key={idx}
+              to={nav.to}
+              className={`px-2 text-white hover:text-cyan-300 `}
+              relative="route"
+            >
+              {({ isActive }) => (
+                <span className={isActive ? "border-b border-white" : ""}>{nav.name}</span>
+              )}
             </NavLink>
           );
         })}
