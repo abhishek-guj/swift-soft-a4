@@ -6,11 +6,11 @@ export const ProductList = () => {
   const { data, isLoading, error } = useProducts();
 
   if (isLoading) {
-    return <div className="p-6">Loading products...</div>;
+    return <div className="p-6 text-3xl font-black flex justify-center w-screen">Loading products...</div>;
   }
 
   if (error) {
-    return <div className="p-6 text-red-500">Error: {error.message}</div>;
+    return <div className="p-6 text-red-500 text-3xl font-black flex justify-center w-screen">Error: {error.message}</div>;
   }
 
   if (!(data.products.length) === 0) {

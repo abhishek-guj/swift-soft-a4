@@ -11,6 +11,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import queryClient from "./api/queryClient.ts";
 
 import { ToastContainer } from "react-toastify";
+import ProductDetailsPage from "./pages/ProductDetailsPage.tsx";
 
 const router = createBrowserRouter([
   {
@@ -21,7 +22,7 @@ const router = createBrowserRouter([
         path: "shop",
         children: [
           { path: "products", element: <ProductsPage /> },
-          { path: "products/:productId", element: <App /> },
+          { path: "products/:productId", element: <ProductDetailsPage /> },
           { path: "products/:productId/customize", element: <App /> },
           { path: "cart", element: <App /> },
         ],
