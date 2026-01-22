@@ -1,0 +1,33 @@
+import { toast } from "react-toastify";
+import { useProducts } from "../../queries/ProductQueries";
+import ProductCard from "./ProductCard";
+
+export const ProductList = () => {
+  const { data, isLoading, error } = useProducts();
+
+  if (isLoading) {
+    return <div className="p-6">Loading products...</div>;
+  }
+
+  if (error) {
+    return <div className="p-6 text-red-500">Error: {error.message}</div>;
+  }
+
+  if (!(data.products.length) === 0) {
+    return (
+      <div className="p-6">
+        <p className="mb-4">No products found</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-wrap h-fit justify-center gap-2">
+      {console.log(data)}
+      {data &&
+        data.products.map((prod) => {
+          return <ProductCard key={prod.id} productData={prod} />;
+        })}
+    </div>
+  );
+};
