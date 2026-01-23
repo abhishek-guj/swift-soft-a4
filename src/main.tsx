@@ -16,6 +16,8 @@ import CustomizeDialog from "./components/products/CustomizeDialog.tsx";
 import { store } from "./store/store.ts";
 
 import { Provider } from "react-redux";
+import ProductForm from "./components/products/ProductForm.tsx";
+import CartPage from "./pages/CartPage.tsx";
 
 const router = createBrowserRouter([
   {
@@ -36,7 +38,7 @@ const router = createBrowserRouter([
               },
             ],
           },
-          { path: "cart", element: <App /> },
+          { path: "cart", element: <CartPage /> },
         ],
       },
       { path: "about", element: <AboutPage /> },

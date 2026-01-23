@@ -11,3 +11,11 @@ export const selectQty = createSelector(
     return item ? item.qty : 0;
   },
 );
+
+export const selectTotalQty = createSelector(
+  [selectCart, (state, id) => id],
+  (cart, id) => {
+    const item = cart.items.find((item) => item.id === id);
+    return item ? item.qty : 0;
+  },
+);

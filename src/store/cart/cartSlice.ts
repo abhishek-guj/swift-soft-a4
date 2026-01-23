@@ -2,8 +2,6 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   items: [],
-  totalQuantity: 0,
-  totalPrice: 0,
 };
 
 const cartSlice = createSlice({
@@ -11,15 +9,15 @@ const cartSlice = createSlice({
   initialState,
   reducers: {
     addToCart(state, action) {
+
+      console.log("exist", action.payload);
       const exist = state.items.find((item) => item.id === action.payload.id);
-      console.log("exist", typeof state.items, state.items);
       if (exist) {
         exist.qty += 1;
       } else {
+        console.log("push")
         state.items.push({ ...action.payload, qty: 1 });
       }
-      state.totalQuantity += 1;
-      state.totalPrice += action.payload.price;
     },
     incrementQty(state, action) {
       const exist = state.items.find((item) => item.id === action.payload.id);

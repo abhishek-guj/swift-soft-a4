@@ -14,4 +14,9 @@ export class ProductService {
     const response = await api.get(`${API_ENDPOINTS.getById(id)}`);
     return response.data;
   };
+
+  static addProduct = async ({data}) =>{
+    const response = await api.post(API_ENDPOINTS.create(),data)
+    return response.data
+  }
 }
