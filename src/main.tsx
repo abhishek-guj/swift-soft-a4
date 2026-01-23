@@ -13,6 +13,11 @@ import queryClient from "./api/queryClient.ts";
 import { ToastContainer } from "react-toastify";
 import ProductDetailsPage from "./pages/ProductDetailsPage.tsx";
 import CustomizeDialog from "./components/products/CustomizeDialog.tsx";
+import { store } from "./store/store.ts";
+
+import { Provider } from "react-redux";
+import ProductForm from "./components/products/ProductForm.tsx";
+import CartPage from "./pages/CartPage.tsx";
 
 const router = createBrowserRouter([
   {
@@ -33,7 +38,7 @@ const router = createBrowserRouter([
               },
             ],
           },
-          { path: "cart", element: <App /> },
+          { path: "cart", element: <CartPage /> },
         ],
       },
       { path: "about", element: <AboutPage /> },
@@ -44,9 +49,11 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
-      <ToastContainer />
-    </QueryClientProvider>
+    <Provider store={store}>
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={router} />
+        <ToastContainer />
+      </QueryClientProvider>
+    </Provider>
   </StrictMode>,
 );

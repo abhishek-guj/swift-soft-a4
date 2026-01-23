@@ -1,4 +1,5 @@
 import axios from "axios";
+import { toast } from "react-toastify";
 
 // https://medium.com/@ryanmambou/react-axios-building-a-centralized-http-service-for-your-react-application-1bbab184627a
 // https://github.com/hassan-kamel/axios-react-query-example/blob/main/src/api/axiosClient.ts
@@ -22,9 +23,15 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     console.log("404 status: ", error.response);
-    if (error.respsonse?.status === 404) {
-      window.location.href = "/";
+    const expectedError =
+      error.response && error.response === 404;
+
+    if (!expectedError) {
+      toast.error(error.response.data.message, {
+        position: "top-right",
+        theme: "dark",
+      });
+      return Promise.reject(error);
     }
-    return Promise.reject(error);
   },
 );

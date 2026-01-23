@@ -1,6 +1,7 @@
 import { Outlet, useNavigate, useParams } from "react-router-dom";
 import { FaShoppingBag } from "react-icons/fa";
 import { useProduct } from "../../queries/ProductQueries";
+import AddToCartButton from "./AddToCartButton";
 
 const ProductDetail = () => {
   const { productId } = useParams();
@@ -35,6 +36,7 @@ const ProductDetail = () => {
       </div>
     );
   }
+  console.log(data);
   return (
     <>
       <div className="text-4xl font-bold mb-40">Product Details</div>
@@ -77,10 +79,7 @@ const ProductDetail = () => {
             })}
           </div> */}
           <div className="mt-7 flex flex-col items-center gap-2">
-            <button className="flex h-12 w-1/3 items-center justify-center bg-violet-900 text-white duration-100 hover:bg-blue-800 px-4 w-fit">
-              <FaShoppingBag className="mx-2" />
-              <span className="mr-2">Add to cart</span>
-            </button>
+            <AddToCartButton productData={data.id}/>
             <button
               onClick={handleDialog}
               className="flex h-12 w-1/3 items-center justify-center bg-violet-900 text-white duration-100 hover:bg-blue-800 px-4 w-fit"
